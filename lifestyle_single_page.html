@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Well — Lifestyle Starter</title>
+  <meta name="description" content="A clean, single-page lifestyle template covering fitness, nutrition, sleep, habits, journaling, and goals." />
+  <style>
+    :root{
+      --bg:#0f1220;
+      --card:#161a2e;
+      --ink:#e6e8ff;
+      --muted:#b8bce0;
+      --accent:#7c9cff;
+      --accent-2:#6ee7b7;
+      --warn:#ffd166;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;background:radial-gradient(1200px 700px at 80% -20%,rgba(124,156,255,.18),transparent 60%),
+                               radial-gradient(900px 600px at -10% 10%, rgba(110,231,183,.15), transparent 50%),
+                               var(--bg);
+                color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial}
+    a{color:var(--accent);text-decoration:none}
+    .container{max-width:1100px;margin:auto;padding:24px}
+    .row{display:grid;grid-template-columns:1fr;gap:22px}
+    @media(min-width:900px){.row-2{grid-template-columns:1.1fr .9fr}.row-3{grid-template-columns:repeat(3,1fr)}}
+    header{position:sticky;top:0;background:rgba(15,18,32,.6);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06);z-index:9}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px}
+    .pill{padding:8px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;color:var(--muted)}
+    .btn{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+         padding:12px 16px;border-radius:12px;color:var(--ink);box-shadow:var(--shadow);transition:.2s transform,.2s box-shadow}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.45)}
+    .btn.accent{border-color:rgba(124,156,255,.6);background:linear-gradient(180deg,rgba(124,156,255,.25),rgba(124,156,255,.12))}
+    .badge{display:inline-block;font-size:.8rem;padding:6px 10px;border-radius:999px;background:rgba(124,156,255,.18);border:1px solid rgba(124,156,255,.4);color:#dbe2ff}
+    .hero{padding:64px 0}
+    .hero h1{font-size:clamp(28px,4.2vw,48px);line-height:1.1;margin:8px 0 12px}
+    .hero p{color:var(--muted);max-width:780px;margin:0}
+    .cards{display:grid;grid-template-columns:1fr;gap:18px}
+    @media(min-width:800px){.cards{grid-template-columns:repeat(3,1fr)}}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.08);
+          border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+    .card h3{margin:6px 0 8px}
+    .metric{font-weight:700;font-size:1.3rem}
+    .muted{color:var(--muted)}
+    .stack{display:flex;flex-direction:column;gap:10px}
+    .list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+    .list li{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px dashed rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.02)}
+    .dot{width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--accent)}
+    .dot.green{background:var(--accent-2)}
+    .grid{display:grid;gap:16px}
+    @media(min-width:900px){.grid-2{grid-template-columns:repeat(2,1fr)}}
+    .footer{border-top:1px solid rgba(255,255,255,.08);color:var(--muted);padding:26px 0;margin-top:30px}
+    .kbd{border:1px solid rgba(255,255,255,.2);border-bottom-width:3px;border-radius:8px;padding:3px 6px;font-family:ui-monospace,monospace}
+    .progress{height:10px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+    .progress > span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:42%}
+    .cta{background:linear-gradient(180deg,rgba(110,231,183,.18),rgba(124,156,255,.18));border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:18px}
+    .tiny{font-size:.92rem;color:var(--muted)}
+    .check{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.03)}
+    .icon{width:18px;height:18px;display:inline-block}
+    .icon svg{width:100%;height:100%}
+    .split{display:grid;gap:18px}
+    @media(min-width:900px){.split{grid-template-columns:1.3fr .7fr}}
+    .quote{font-style:italic;color:#f7f7ff}
+    .sep{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);margin:8px 0 4px}
+    .search{display:flex;gap:10px}
+    .search input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:var(--ink)}
+    .pillbar{display:flex;gap:8px;flex-wrap:wrap}
+    .ghost{opacity:.7}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="badge">LIVE WELL</span>
+        <span class="ghost">Single‑page template</span>
+      </div>
+      <nav class="pillbar">
+        <a href="#plan" class="pill">Plan</a>
+        <a href="#fitness" class="pill">Fitness</a>
+        <a href="#nutrition" class="pill">Nutrition</a>
+        <a href="#sleep" class="pill">Sleep</a>
+        <a href="#journal" class="pill">Journal</a>
+        <a href="#goals" class="pill">Goals</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero container">
+    <div class="split">
+      <div>
+        <span class="badge">Lifestyle • Minimal • Responsive</span>
+        <h1>Sharper habits. Better energy. <span class="ghost">One page to run your day.</span></h1>
+        <p>Use this template to track workouts, plan meals, nudge better sleep, and reflect daily. No frameworks, no build step — just a single HTML file.</p>
+        <div style="height:14px"></div>
+        <div class="pillbar">
+          <a class="btn accent" href="#plan">Start Planning</a>
+          <a class="btn" href="#journal">Open Journal</a>
+        </div>
+        <div style="height:18px"></div>
+        <div class="check"><span class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 6L9 17l-5-5"></path>
+          </svg></span> Works offline. Tweak and save.</div>
+      </div>
+      <div class="card">
+        <h3>Today at a glance</h3>
+        <div class="stack">
+          <div class="grid grid-2">
+            <div>
+              <div class="muted">Steps</div>
+              <div class="metric">6,420</div>
+              <div class="progress"><span style="width:64%"></span></div>
+            </div>
+            <div>
+              <div class="muted">Hydration</div>
+              <div class="metric">1.6 L / 3 L</div>
+              <div class="progress"><span style="width:53%"></span></div>
+            </div>
+          </div>
+          <ul class="list">
+            <li><span class="dot green"></span><div><strong>Protein goal:</strong> hit at lunch (28 g)</div></li>
+            <li><span class="dot"></span><div><strong>Mobility:</strong> 10 min hips/hamstrings left</div></li>
+            <li><span class="dot"></span><div><strong>Screen time:</strong> cap at 2h today</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plan" class="container">
+    <div class="row row-2">
+      <div class="card">
+        <h3>Weekly Plan</h3>
+        <p class="muted">Quick schedule to keep you honest. Use the tags or swap content to match your routine.</p>
+        <div class="sep"></div>
+        <div class="pillbar">
+          <span class="badge">Mon • Strength</span>
+          <span class="badge">Tue • Cardio</span>
+          <span class="badge">Wed • Mobility</span>
+          <span class="badge">Thu • Lift</span>
+          <span class="badge">Fri • Intervals</span>
+          <span class="badge">Sat • Hike</span>
+          <span class="badge">Sun • Reset</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Quick Capture</h3>
+        <div class="search">
+          <input id="quickInput" placeholder="Add a habit, task, or note…" />
+          <button class="btn" onclick="addNote()">Add</button>
+        </div>
+        <ul id="quickList" class="list" style="margin-top:12px"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="fitness" class="container">
+    <div class="cards">
+      <div class="card">
+        <h3>Workout</h3>
+        <p class="muted">Full‑body strength, 45–60 min. Focus on form, progressive overload, and recovery.</p>
+        <ul class="list">
+          <li><span class="dot green"></span><div>Squat 4×6 • RPE 7</div></li>
+          <li><span class="dot"></span><div>Bench 4×6 • RPE 7</div></li>
+          <li><span class="dot"></span><div>Row 4×8 • RPE 8</div></li>
+          <li><span class="dot"></span><div>Carry 3×40m • heavy</div></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Mobility</h3>
+        <p class="muted">Grease the groove: 8–10 minutes daily keeps joints happy.</p>
+        <div class="pillbar">
+          <span class="badge">CARS</span>
+          <span class="badge">Hip 90‑90</span>
+          <span class="badge">Thoracic Opener</span>
+          <span class="badge">Ankle Dorsiflex</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Recovery</h3>
+        <p class="muted">Easy walks, sunlight, and protein within 60–90 min post workout.</p>
+        <div class="check"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg></span> 7–9k steps</div>
+        <div class="check"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg></span> 25–35g protein/meal</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nutrition" class="container">
+    <div class="row row-2">
+      <div class="card">
+        <h3>Meals</h3>
+        <ul class="list">
+          <li><span class="dot green"></span><div><strong>Breakfast:</strong> Greek yogurt, oats, berries, chia</div></li>
+          <li><span class="dot"></span><div><strong>Lunch:</strong> Lentil bowl, roasted veg, olive oil</div></li>
+          <li><span class="dot"></span><div><strong>Dinner:</strong> Salmon/tofu, rice, salad</div></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Grocery Shortlist</h3>
+        <div class="pillbar">
+          <span class="badge">Eggs</span>
+          <span class="badge">Leafy greens</span>
+          <span class="badge">Cottage cheese</span>
+          <span class="badge">Beans & lentils</span>
+          <span class="badge">Rice</span>
+          <span class="badge">Olive oil</span>
+          <span class="badge">Fruit</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sleep" class="container">
+    <div class="row row-2">
+      <div class="card">
+        <h3>Sleep Win List</h3>
+        <ul class="list">
+          <li><span class="dot green"></span><div>Consistent bedtime + wake</div></li>
+          <li><span class="dot"></span><div>Dark, cool room (18–20°C)</div></li>
+          <li><span class="dot"></span><div>No caffeine after 2 PM</div></li>
+          <li><span class="dot"></span><div>Sunlight within 1 hour of waking</div></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Evening Wind‑down</h3>
+        <p class="muted">90 minutes before bed: warm shower, dim lights, paper book, no doom scrolling.</p>
+        <p class="tiny">Tip: put your phone in another room; use a cheap alarm clock.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="journal" class="container">
+    <div class="row row-2">
+      <div class="card">
+        <h3>Daily Journal</h3>
+        <p class="muted">Three prompts. Keep it under five minutes.</p>
+        <div class="stack">
+          <label>1) What will make today successful?</label>
+          <textarea id="j1" rows="3" style="width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:var(--ink);padding:10px"></textarea>
+          <label>2) What could trip me up, and how will I respond?</label>
+          <textarea id="j2" rows="3" style="width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:var(--ink);padding:10px"></textarea>
+          <label>3) One thing I’m grateful for:</label>
+          <textarea id="j3" rows="2" style="width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:var(--ink);padding:10px"></textarea>
+          <div class="pillbar">
+            <button class="btn" onclick="saveJournal()">Save</button>
+            <button class="btn" onclick="loadJournal()">Load</button>
+            <button class="btn" onclick="clearJournal()">Clear</button>
+          </div>
+          <p class="tiny">Stored locally in your browser only.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Focus Playlist</h3>
+        <p class="muted">Paste a YouTube or Spotify link and open it when you start deep work.</p>
+        <div class="search">
+          <input id="playlist" placeholder="https://…" />
+          <button class="btn" onclick="openPlaylist()">Open</button>
+        </div>
+        <div style="height:12px"></div>
+        <p class="tiny">Pro tip: set a 45‑min timer and work until it ends. Break for 10–15 minutes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="goals" class="container">
+    <div class="row row-2">
+      <div class="card">
+        <h3>Quarterly Goals</h3>
+        <ul id="goalsList" class="list">
+          <li><span class="dot green"></span><div>Bench bodyweight × 5</div></li>
+          <li><span class="dot"></span><div>Average 7.5h sleep</div></li>
+          <li><span class="dot"></span><div>Cook 4 dinners/week</div></li>
+        </ul>
+        <div class="search">
+          <input id="goalInput" placeholder="Add a goal…" />
+          <button class="btn" onclick="addGoal()">Add</button>
+        </div>
+      </div>
+      <div class="card cta">
+        <h3>Make it stick</h3>
+        <p class="muted">Start tiny. Tie habits to existing routines. Track visibly. Celebrate reps, not perfection.</p>
+        <div class="pillbar">
+          <span class="check"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg></span> 2‑minute rule</span>
+          <span class="check"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg></span> Habit stacking</span>
+          <span class="check"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg></span> Visible tracker</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container footer">
+    <div class="row">
+      <div class="tiny">© <span id="year"></span> Live Well. Built as a single HTML file. Customize freely.</div>
+      <div class="tiny">Keyboard: <span class="kbd">/</span> focus quick add • <span class="kbd">g</span> go to goals</div>
+    </div>
+  </footer>
+
+  <script>
+    // Lightweight client-side state (localStorage)
+    const qs = s => document.querySelector(s);
+    const listItem = (text) => {
+      const li = document.createElement('li');
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      const box = document.createElement('div');
+      box.textContent = text;
+      li.appendChild(dot); li.appendChild(box);
+      return li;
+    };
+
+    function addNote(){
+      const input = qs('#quickInput');
+      const val = input.value.trim();
+      if(!val) return;
+      const list = qs('#quickList');
+      list.appendChild(listItem(val));
+      input.value = '';
+      persistList('quickList');
+    }
+
+    function addGoal(){
+      const input = qs('#goalInput');
+      const val = input.value.trim();
+      if(!val) return;
+      const list = qs('#goalsList');
+      list.appendChild(listItem(val));
+      input.value='';
+      persistList('goalsList');
+    }
+
+    function persistList(id){
+      const ul = qs('#'+id);
+      const items = [...ul.querySelectorAll('li')].map(li => li.textContent.trim());
+      localStorage.setItem(id, JSON.stringify(items));
+    }
+
+    function restoreList(id){
+      const ul = qs('#'+id);
+      const items = JSON.parse(localStorage.getItem(id) || '[]');
+      ul.innerHTML='';
+      items.forEach(t => ul.appendChild(listItem(t)));
+    }
+
+    function saveJournal(){
+      localStorage.setItem('j1', qs('#j1').value);
+      localStorage.setItem('j2', qs('#j2').value);
+      localStorage.setItem('j3', qs('#j3').value);
+    }
+    function loadJournal(){
+      qs('#j1').value = localStorage.getItem('j1') || '';
+      qs('#j2').value = localStorage.getItem('j2') || '';
+      qs('#j3').value = localStorage.getItem('j3') || '';
+    }
+    function clearJournal(){
+      ['j1','j2','j3'].forEach(k => localStorage.removeItem(k));
+      loadJournal();
+    }
+    function openPlaylist(){
+      const url = qs('#playlist').value.trim();
+      if(url) window.open(url, '_blank');
+    }
+    // keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if(e.key === '/'){ e.preventDefault(); qs('#quickInput').focus(); }
+      if(e.key === 'g'){ e.preventDefault(); location.hash = '#goals'; }
+    });
+    // restore on load
+    ['quickList','goalsList'].forEach(restoreList);
+    loadJournal();
+    qs('#year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

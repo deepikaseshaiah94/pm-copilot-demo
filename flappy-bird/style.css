@@ -1,0 +1,23 @@
+*{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+html,body{height:100%;margin:0;background:linear-gradient(180deg,#8bd3ff 0%, #7cc9ff 60%, #5aa6ff 100%);color:#06203a}
+.wrap{max-width:520px;margin:28px auto;padding:18px}
+h1{margin:0 0 14px;font-size:20px;text-align:center}
+.game-area{position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(#9fe7ff,#a6f0ff);box-shadow:0 8px 28px rgba(2,24,40,.18)}
+/* canvas styling and rounded corners */
+canvas{display:block;width:100%;height:auto;background:linear-gradient(#87d1ff,#67baff);border-radius:10px}
+
+/* top-left UI badge to avoid overlapping the rounded corner */
+#ui{position:absolute;left:12px;top:12px;color:#06203a;text-shadow:0 1px 0 rgba(255,255,255,.5);
+	background: rgba(255,255,255,0.92); padding:8px 10px; border-radius:10px;
+	box-shadow:0 6px 18px rgba(2,24,40,.12); z-index:5; min-width:88px}
+#score{display:block;font-weight:700;font-size:18px;line-height:1}
+#best{display:block;font-size:13px;color:#063545;margin-top:6px}
+#hint{position:absolute;left:12px;bottom:12px;font-size:12px;color:#02323a;opacity:.95}
+.tiny{font-size:12px;color:#042033;opacity:.85;text-align:center;margin-top:10px}
+
+/* Game over overlay */
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));backdrop-filter:blur(4px)}
+.overlay h2{margin:0;font-size:26px}
+.overlay p{margin:8px 0 0}
+
+@media(min-width:700px){.wrap{margin-top:40px}}
